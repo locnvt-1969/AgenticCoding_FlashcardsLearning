@@ -1,50 +1,112 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version: 1.0.0 (Initial Constitution)
+Modified Principles: N/A (Initial version)
+Added Sections: All core principles for mobile flashcards app
+Removed Sections: None
+Templates Status:
+  ✅ plan-template.md - Compatible (Constitution Check section ready)
+  ✅ spec-template.md - Compatible (User story structure aligns)
+  ✅ tasks-template.md - Compatible (Task organization supports principles)
+Follow-up TODOs: None
+-->
+
+# FlashcardsLearning Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Offline-First Architecture
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All core functionality MUST work without network connectivity. This includes:
+- Card creation, editing, and deletion
+- Study sessions and review scheduling
+- Progress tracking and statistics
+- Spaced repetition algorithm calculations
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: Learning should be uninterrupted. Users study in various environments (subway, airplane, areas with poor connectivity). Local-first design ensures consistent user experience and builds trust.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Spaced Repetition Algorithm Integrity (NON-NEGOTIABLE)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+The spaced repetition algorithm MUST be:
+- Scientifically sound (based on SuperMemo 2 or equivalent proven algorithm)
+- Deterministic and testable with known inputs/outputs
+- Isolated in dedicated module with comprehensive unit tests
+- Never modified without A/B testing and user data validation
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: The algorithm is the core value proposition. Any errors directly harm learning outcomes. Changes must be evidence-based and thoroughly validated.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Test-First Development (NON-NEGOTIABLE)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+TDD mandatory for all business logic:
+1. Write tests defining expected behavior
+2. Get user/stakeholder approval on test scenarios
+3. Verify tests fail (red phase)
+4. Implement to pass tests (green phase)
+5. Refactor while keeping tests green
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: Complex logic (scheduling algorithms, data migrations, sync) requires confidence. Tests serve as living documentation and prevent regressions in critical paths.
+
+### IV. Performance & Battery Efficiency
+
+Mobile apps MUST be resource-conscious:
+- Card rendering: <16ms per frame (60fps), <100ms initial load
+- Database queries: Indexed appropriately, <50ms for typical operations
+- Background processing: Minimal CPU usage, respect iOS/Android battery optimization
+- Memory: Profile regularly, avoid leaks, keep usage under 100MB for typical datasets
+
+**Rationale**: Poor performance creates friction in learning. Battery drain leads to app abandonment. Users should feel the app is lightweight and responsive.
+
+### V. Data Persistence & Migration Safety
+
+Local data is sacred:
+- CoreData (or equivalent) migrations MUST be tested with real-world datasets
+- Include rollback mechanisms for failed migrations
+- Automatic backups before schema changes
+- Export functionality must never be broken
+
+**Rationale**: Users invest significant time creating cards and studying. Data loss destroys trust and learning progress. Every migration is high-risk and demands defensive programming.
+
+## Technology Standards
+
+**Platform**: iOS 15.0+ (Swift 5.9+)  
+**Architecture**: MVVM + Coordinator pattern for navigation  
+**Storage**: CoreData for local persistence  
+**Testing**: XCTest + XCUITest for UI automation  
+**Dependencies**: Minimize third-party libraries; prefer native frameworks  
+**Code Style**: SwiftLint enforced, follow Swift API Design Guidelines
+
+**Security**:
+- User data stored encrypted at rest (iOS Data Protection)
+- No analytics without explicit user consent
+- Open source dependencies audited for vulnerabilities
+
+## Quality Gates
+
+All features MUST pass before merge:
+1. **Constitution Compliance**: Review against all principles above
+2. **Test Coverage**: Business logic ≥80%, critical paths 100%
+3. **Performance**: Instruments profiling shows no regressions
+4. **Code Review**: At least one approved review from core team
+5. **User Testing**: For UI changes, validated with ≥3 beta testers
+
+**Breaking Changes**: Require major version bump and detailed migration guide.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices and guidelines.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**:
+1. Propose change with rationale in issue/discussion
+2. Demonstrate need with real-world example or user feedback
+3. Update constitution with version bump (semantic versioning)
+4. Update all dependent templates and documentation
+5. Communicate to all contributors
+
+**Version Semantics**:
+- MAJOR: Principle removal/redefinition, architecture changes
+- MINOR: New principle added, expanded guidance
+- PATCH: Clarifications, typo fixes, non-semantic updates
+
+**Compliance Reviews**: Conducted during code review and before each release. Any deviation from principles requires explicit justification and approval.
+
+**Version**: 1.0.0 | **Ratified**: 2026-02-08 | **Last Amended**: 2026-02-08
